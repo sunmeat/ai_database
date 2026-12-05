@@ -1,16 +1,15 @@
 # Database AI Lab
 
-[Відкрити лабораторію Firebase](https://sunmeat.github.io/ai_database/)
+[Відкрити лабораторію](https://sunmeat.github.io/ai_database/)
 
-Основна україномовна лабораторія — Firebase. Огляд альтернатив доступний через бічне меню:
+Єдина україномовна сторінка з чотирма розділами й 45 темами. Бічне меню підсвічує поточну тему; опрацьовані теми та колірна тема зберігаються локально у браузері.
 
-- [Firebase](https://sunmeat.github.io/ai_database/) — Firestore, Realtime Database, Vercel, Anonymous, Google та GitHub Auth, 29 ілюстрацій.
-- [Докладна інструкція Supabase](https://sunmeat.github.io/ai_database/supabase/) — PostgreSQL, SQL, RLS, Auth, CRUD, Vercel, Realtime та Storage.
-- [Альтернативні хмарні БД](https://sunmeat.github.io/ai_database/alternatives/) — Supabase, Neon, MongoDB Atlas, Turso, Upstash Redis, вибір технології й безпечна серверна архітектура.
+- [Firebase та Vercel](https://sunmeat.github.io/ai_database/#firebase-section) — Firestore, Realtime Database, аутентифікація, 29 ілюстрацій.
+- [Зберігання фото, відео та аудіо](https://sunmeat.github.io/ai_database/#media-section) — Cloudinary, R2, B2, Supabase Storage, авторські права.
+- [Альтернативні хмарні БД](https://sunmeat.github.io/ai_database/#alternatives-section) — Supabase (з детальним практикумом), Neon, MongoDB Atlas, Turso, Upstash Redis.
+- [Теорія баз даних](https://sunmeat.github.io/ai_database/#theory-section) — основні поняття, моделі БД, нормалізація, ACID та SQL.
 
-- [Зберігання фото, відео та аудіо](https://sunmeat.github.io/ai_database/media/) — Cloudinary, R2, B2, Supabase Storage, безкоштовні квоти та авторські права.
-
-- [Теорія баз даних](https://sunmeat.github.io/ai_database/theory/) — основні поняття, моделі БД, нормалізація, ACID та короткі приклади SQL.
+Старі шляхи firebase/, media/, alternatives/, supabase/ і theory/ перенаправляють на відповідні блоки єдиної сторінки, зокрема на теми зі старих URL.
 
 ## GitHub Pages
 

@@ -27,28 +27,12 @@ theme.addEventListener("click", () => {
 preference.addEventListener("change", setTheme);
 setTheme();
 
-const compact = matchMedia("(max-width: 760px)");
-const navigation = document.querySelector("#navigation");
-function adaptNavigation() { navigation.open = !compact.matches; }
-compact.addEventListener("change", adaptNavigation);
-adaptNavigation();
-for (const link of navigation.querySelectorAll('a[href^="#"]')) {
-  link.addEventListener("click", () => {
-    if (compact.matches) navigation.open = false;
-    const destination = document.getElementById(link.hash.slice(1));
-    if (destination) {
-      destination.tabIndex = -1;
-      requestAnimationFrame(() => destination.focus({ preventScroll: true }));
-    }
-  });
-}
-
 const comparisonTable = document.querySelector(".table-scroll");
 const compareSize = () => {
   if (comparisonTable.scrollWidth > comparisonTable.clientWidth) comparisonTable.tabIndex = 0;
   else comparisonTable.removeAttribute("tabindex");
 };
-new ResizeObserver(compareSize).observe(comparisonTable);
+if (typeof ResizeObserver !== 'undefined') new ResizeObserver(compareSize).observe(comparisonTable); else compareSize();
 
 const recommendations = {
   lead: "Почни з Firestore та серверного маршруту. Заявки мають бути доступні лише відповідальним людям.",
@@ -89,3 +73,121 @@ for (const box of document.querySelectorAll("[data-check]")) {
     write("checks", [...checks]);
   });
 }
+
+// Preserve copy buttons, Supabase checklist and alternative chooser.
+(() => {document.querySelectorAll(".copy-code").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent="Скопійовано"}catch{const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Натисни Ctrl+C"}}));document.querySelectorAll("[data-learn-check]").forEach(b=>{const k="database-lab:"+b.dataset.learnCheck;try{b.checked=localStorage.getItem(k)==="1"}catch{}b.addEventListener("change",()=>{try{localStorage.setItem(k,b.checked?"1":"0")}catch{}})});const choice=document.querySelector("#alt-scenario-alt");const recommendations={chat:"Firebase RTDB або Firestore — швидкий старт для синхронізації; Supabase також підтримує Realtime.",crm:"Supabase або Neon — реляційні зв’язки та SQL-запити.",catalog:"MongoDB Atlas — документи з гнучкою структурою; PostgreSQL теж підтримує JSONB.",notes:"Turso — компактна SQL-база; Supabase зручний, якщо потрібна готова аутентифікація.",cache:"Upstash Redis — TTL, кеш та лічильники; основні дані зберігай в окремій БД."};choice?.addEventListener("change",()=>document.querySelector("#alt-choice-alt").textContent=recommendations[choice.value]);})();
+
+/* Single-page course navigation and manual learning progress. */
+(() => {
+  const articles = Array.from(document.querySelectorAll("article[data-topic]"));
+  const links = new Map(Array.from(document.querySelectorAll("[data-topic-link]"), a => [a.dataset.topicLink, a]));
+  const topicIds = new Set(articles.map(a => a.id));
+  const key = "database-ai-lab:completed-topics:v1";
+  const saved = (() => { try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch { return []; } })();
+  const completed = new Set(Array.isArray(saved) ? saved.filter(id => topicIds.has(id)) : []);
+  const inputs = Array.from(document.querySelectorAll("[data-topic-check]"));
+  const sidebar = document.getElementById("sidebar");
+  const navigation = document.getElementById("navigation");
+  const toggle = document.getElementById("menu-toggle");
+  const close = document.getElementById("menu-close");
+  const backdrop = document.getElementById("menu-backdrop");
+  const mobile = matchMedia("(max-width: 900px)");
+  const header = document.querySelector(".top");
+  let activeId = "";
+  let pending = false;
+  function renderProgress() {
+    for (const input of inputs) {
+      const done = completed.has(input.dataset.topicCheck);
+      input.checked = done;
+      input.closest(".topic-nav-row")?.classList.toggle("is-complete", done);
+    }
+    for (const el of document.querySelectorAll("[data-done-label]")) el.textContent = completed.has(el.dataset.doneLabel) ? "✓ Опрацьовано" : "";
+    for (const a of articles) a.classList.toggle("is-complete", completed.has(a.id));
+    document.getElementById("progress-count").textContent = completed.size + " / " + articles.length;
+    document.getElementById("course-progress").max = articles.length;
+    document.getElementById("course-progress").value = completed.size;
+  }
+  for (const input of inputs) input.addEventListener("change", () => {
+    const id = input.dataset.topicCheck;
+    if (input.checked) completed.add(id); else completed.delete(id);
+    try { localStorage.setItem(key, JSON.stringify([...completed])); } catch {}
+    renderProgress();
+  });
+  window.addEventListener("storage", e => {
+    if (e.key !== key && e.key !== null) return;
+    try { const value = JSON.parse(localStorage.getItem(key) || "[]"); completed.clear(); if (Array.isArray(value)) for (const id of value) if (topicIds.has(id)) completed.add(id); renderProgress(); } catch {}
+  });
+  renderProgress();
+  function setMenu(open, restoreFocus = false) {
+    const expanded = mobile.matches && open;
+    sidebar.classList.toggle("menu-open", expanded);
+    backdrop.hidden = !expanded;
+    document.body.classList.toggle("menu-is-open", expanded);
+    toggle.setAttribute("aria-expanded", String(expanded));
+    sidebar.inert = mobile.matches && !expanded;
+    if (expanded) { close.focus({preventScroll:true}); revealActive(); }
+    else if (restoreFocus && mobile.matches) toggle.focus({preventScroll:true});
+  }
+  toggle.addEventListener("click", () => setMenu(!sidebar.classList.contains("menu-open"), true));
+  close.addEventListener("click", () => setMenu(false, true));
+  backdrop.addEventListener("click", () => setMenu(false, true));
+  mobile.addEventListener("change", () => setMenu(false));
+  document.addEventListener("keydown", e => {
+    if (!sidebar.classList.contains("menu-open")) return;
+    if (e.key === "Escape") { e.preventDefault(); setMenu(false, true); }
+    if (e.key === "Tab") {
+      const focusable = [toggle, ...sidebar.querySelectorAll("button, a[href], input")].filter(el => !el.disabled);
+      const i = focusable.indexOf(document.activeElement);
+      if (e.shiftKey && i === 0) { e.preventDefault(); focusable[focusable.length - 1].focus(); }
+      else if (!e.shiftKey && i === focusable.length - 1) { e.preventDefault(); focusable[0].focus(); }
+    }
+  });
+  function revealActive() {
+    if (mobile.matches && !sidebar.classList.contains("menu-open")) return;
+    const row = links.get(activeId)?.closest(".topic-nav-row");
+    if (!row) return;
+    const r = row.getBoundingClientRect(), n = navigation.getBoundingClientRect();
+    if (r.top < n.top + 6) navigation.scrollTop += r.top - n.top - 8;
+    else if (r.bottom > n.bottom - 6) navigation.scrollTop += r.bottom - n.bottom + 8;
+  }
+  function activate(id) {
+    if (id === activeId) return;
+    links.get(activeId)?.removeAttribute("aria-current");
+    links.get(activeId)?.closest(".topic-nav-row")?.classList.remove("is-active");
+    activeId = id;
+    const link = links.get(id);
+    link?.setAttribute("aria-current", "location");
+    link?.closest(".topic-nav-row")?.classList.add("is-active");
+    revealActive();
+  }
+  function updateActive() {
+    pending = false;
+    const line = header.getBoundingClientRect().bottom + 48;
+    let current = articles[0]?.id;
+    for (const a of articles) { if (a.getBoundingClientRect().top <= line) current = a.id; else break; }
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8) current = articles[articles.length - 1]?.id;
+    if (current) activate(current);
+  }
+  function schedule() { if (!pending) { pending = true; requestAnimationFrame(updateActive); } }
+  navigation.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const dest = document.getElementById(a.hash.slice(1));
+    if (!dest) return;
+    e.preventDefault();
+    if (mobile.matches) setMenu(false);
+    if (location.hash !== a.hash) history.pushState(null, "", a.hash);
+    dest.tabIndex = -1;
+    dest.focus({preventScroll:true});
+    dest.scrollIntoView({block:"start",behavior:"instant"});
+    if (a.dataset.topicLink) activate(a.dataset.topicLink);
+    schedule();
+  });
+  setMenu(false);
+  addEventListener("scroll", schedule, {passive:true});
+  addEventListener("resize", schedule, {passive:true});
+  addEventListener("hashchange", schedule);
+  addEventListener("load", schedule);
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(schedule).observe(document.getElementById("main"));
+  schedule();
+})();
