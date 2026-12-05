@@ -1,12 +1,12 @@
 # Database AI Lab
 
-[Відкрити портал](https://sunmeat.github.io/ai_database/)
+[Відкрити лабораторію Firebase](https://sunmeat.github.io/ai_database/)
 
-Україномовні практичні лабораторії:
+Основна україномовна лабораторія — Firebase. Огляд альтернатив доступний через бічне меню:
 
-- [Firebase](https://sunmeat.github.io/ai_database/firebase/) — Firestore, Realtime Database, Vercel, Anonymous, Google та GitHub Auth, 29 ілюстрацій.
-- [Supabase](https://sunmeat.github.io/ai_database/supabase/) — PostgreSQL, SQL, RLS, Auth, CRUD, Vercel, Realtime та Storage.
-- [Альтернативні хмарні БД](https://sunmeat.github.io/ai_database/alternatives/) — Neon, MongoDB Atlas, Turso, Upstash Redis, вибір технології й безпечна серверна архітектура.
+- [Firebase](https://sunmeat.github.io/ai_database/) — Firestore, Realtime Database, Vercel, Anonymous, Google та GitHub Auth, 29 ілюстрацій.
+- [Докладна інструкція Supabase](https://sunmeat.github.io/ai_database/supabase/) — PostgreSQL, SQL, RLS, Auth, CRUD, Vercel, Realtime та Storage.
+- [Альтернативні хмарні БД](https://sunmeat.github.io/ai_database/alternatives/) — Supabase, Neon, MongoDB Atlas, Turso, Upstash Redis, вибір технології й безпечна серверна архітектура.
 
 ## GitHub Pages
 
