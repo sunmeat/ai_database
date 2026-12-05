@@ -120,3 +120,5 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10
 @media (prefers-reduced-motion: no-preference) {
   button, .button, .sidebar a { transition: background-color 140ms ease; }
 }
+
+.instruction-shot{display:block;width:fit-content;max-width:100%;margin:12px auto 20px;border-radius:12px;overflow:hidden;border:1px solid var(--line);line-height:0;background:#151515}.instruction-shot img{display:block;max-width:100%;height:auto;object-fit:contain}.instruction-shot:hover{border-color:var(--accent)}.illustrated-steps>li{margin:14px 0 22px}.overview-shot{margin:18px 0}.overview-shot .instruction-shot{width:100%}.overview-shot img{width:100%}
