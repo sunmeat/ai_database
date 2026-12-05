@@ -1,25 +1,19 @@
-# Firebase AI Lab
+# Database AI Lab
 
-Україномовна навчальна лабораторія з підключення сайту на Vercel до Firebase: Cloud Firestore, Realtime Database, конфігурація, Security Rules, промпти та контрольний список.
+[Відкрити лабораторію](https://sunmeat.github.io/ai_database/)
 
-**[Відкрити лабораторію](https://sunmeat.github.io/ai_database/)**
+Україномовний навчальний портал про хмарні бази даних, SQL і NoSQL для AI-проєктів. Перша готова лабораторія — [Firebase](https://sunmeat.github.io/ai_database/firebase/). Supabase, PostgreSQL та MongoDB — заплановані розділи.
 
-## Публікація на GitHub Pages
+## GitHub Pages
 
-У Settings → Pages обери Deploy from a branch → main → / (root) → Save. Сайт статичний: збірка, npm, сервер та секрети не потрібні. Файл `.nojekyll` вимикає обробку Jekyll.
+Settings → Pages → Deploy from a branch → main → / (root) → Save. Статичний сайт без збірки або секретів. Файл .nojekyll вимикає Jekyll.
 
 ## Локальний запуск
 
-```sh
-python -m http.server 8000
-```
+`python -m http.server 8000` → http://localhost:8000/.
 
-Відкрий http://localhost:8000/. Для копіювання промптів використовуй localhost або HTTPS.
+## Структура
 
-## Інші лабораторії
-
-- [Android AI Lab](https://sunmeat.github.io/ai_android/)
-- [Windows AI Lab](https://sunmeat.github.io/ai_windows/)
-- [Alex Lessons](https://alex-lessons.me/)
-
-Початковий матеріал перенесено з [ai_android](https://github.com/sunmeat/ai_android).
+- `index.html` — головна сторінка;
+- `firebase/` — повна лабораторія Firebase;
+- `styles.css`, `hub.js`, `mark.svg` — ресурси порталу.
