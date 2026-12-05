@@ -8,6 +8,8 @@
 - [Докладна інструкція Supabase](https://sunmeat.github.io/ai_database/supabase/) — PostgreSQL, SQL, RLS, Auth, CRUD, Vercel, Realtime та Storage.
 - [Альтернативні хмарні БД](https://sunmeat.github.io/ai_database/alternatives/) — Supabase, Neon, MongoDB Atlas, Turso, Upstash Redis, вибір технології й безпечна серверна архітектура.
 
+- [Зберігання фото, відео та аудіо](https://sunmeat.github.io/ai_database/media/) — Cloudinary, R2, B2, Supabase Storage, безкоштовні квоти та авторські права.
+
 ## GitHub Pages
 
 Settings → Pages → Deploy from a branch → main → / (root) → Save. Статичний сайт без збірки. .nojekyll вимикає Jekyll.

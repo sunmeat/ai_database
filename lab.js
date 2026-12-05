@@ -17,6 +17,7 @@ function setTheme() {
   const dark = chosen ?? preference.matches;
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   theme.setAttribute("aria-pressed", String(dark));
+  theme.setAttribute("aria-label", dark ? "Увімкнути світлу тему" : "Увімкнути темну тему");
 }
 theme.addEventListener("click", () => {
   chosen = document.documentElement.dataset.theme !== "dark";
