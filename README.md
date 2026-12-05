@@ -10,6 +10,8 @@
 
 - [Зберігання фото, відео та аудіо](https://sunmeat.github.io/ai_database/media/) — Cloudinary, R2, B2, Supabase Storage, безкоштовні квоти та авторські права.
 
+- [Теорія баз даних](https://sunmeat.github.io/ai_database/theory/) — основні поняття, моделі БД, нормалізація, ACID та короткі приклади SQL.
+
 ## GitHub Pages
 
 Settings → Pages → Deploy from a branch → main → / (root) → Save. Статичний сайт без збірки. .nojekyll вимикає Jekyll.
